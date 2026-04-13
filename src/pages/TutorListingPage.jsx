@@ -1,19 +1,36 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import TutorCard from '../components/TutorCard';
-import { Search, Filter } from 'lucide-react';
+import { Search, Filter, Loader2 } from 'lucide-react';
 import './TutorListingPage.css';
-
-const tutorsData = [
-  { id: 1, name: 'Sarah Jenkins', skill: 'Guitar', rating: 4.9, experience: '10 yrs', location: 'New York, USA', mode: 'Online', price: 45, verified: true, image: '' },
-  { id: 2, name: 'Michael Chen', skill: 'Piano', rating: 4.8, experience: '8 yrs', location: 'San Francisco', mode: 'Online/Offline', price: 50, verified: true, image: '' },
-  { id: 3, name: 'Elena Rodriguez', skill: 'Salsa Dance', rating: 5.0, experience: '12 yrs', location: 'Miami, USA', mode: 'Offline', price: 40, verified: true, image: '' },
-  { id: 4, name: 'David Smith', skill: 'Vocal Training', rating: 4.7, experience: '5 yrs', location: 'London, UK', mode: 'Online', price: 35, verified: false, image: '' },
-  { id: 5, name: 'Aisha Khan', skill: 'Painting', rating: 4.9, experience: '15 yrs', location: 'Toronto, CAN', mode: 'Online', price: 30, verified: true, image: '' },
-  { id: 6, name: 'James Wilson', skill: 'Tennis', rating: 4.6, experience: '7 yrs', location: 'Sydney, AUS', mode: 'Offline', price: 60, verified: true, image: '' },
-];
 
 export default function TutorListingPage() {
   const [searchTerm, setSearchTerm] = useState('');
+  const [tutors, setTutors] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // Fetch tutors from the backend API
+  useEffect(() => {
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    fetch(`${API_URL}/api/tutors`)
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to fetch tutors');
+        return res.json();
+      })
+      .then(data => {
+        setTutors(data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error("Error fetching tutors:", err);
+        setError("Could not load tutors from the server. Using offline data.");
+        setLoading(false);
+        // Fallback data if server is offline
+        setTutors([
+          { id: 1, name: 'Sarah Jenkins', skill: 'Guitar', rating: 4.9, experience: '10 yrs', location: 'New York, USA', mode: 'Online', price: 45, verified: true, image: '' }
+        ]);
+      });
+  }, []);
   
   return (
     <div className="container page-padding animate-fade-in tutor-listing-layout">
@@ -71,13 +88,21 @@ export default function TutorListingPage() {
           </div>
         </div>
         
-        <div className="grid grid-cols-3 gap-4">
-          {tutorsData
-            .filter(t => t.name.toLowerCase().includes(searchTerm.toLowerCase()) || t.skill.toLowerCase().includes(searchTerm.toLowerCase()))
-            .map(tutor => (
-            <TutorCard key={tutor.id} tutor={tutor} />
-          ))}
-        </div>
+        {error && <div className="p-4 mb-4 text-sm text-red-800 rounded-lg" style={{backgroundColor: '#fee2e2'}}>{error}</div>}
+
+        {loading ? (
+          <div className="flex justify-center items-center py-12">
+            <Loader2 className="animate-spin text-primary" size={40} />
+          </div>
+        ) : (
+          <div className="grid grid-cols-3 gap-4">
+            {tutors
+              .filter(t => t.name.toLowerCase().includes(searchTerm.toLowerCase()) || t.skill.toLowerCase().includes(searchTerm.toLowerCase()))
+              .map(tutor => (
+              <TutorCard key={tutor.id} tutor={tutor} />
+            ))}
+          </div>
+        )}
       </main>
     </div>
   );
