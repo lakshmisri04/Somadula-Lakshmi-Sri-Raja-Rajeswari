@@ -1,0 +1,49 @@
+.page-padding {
+  padding: 4rem 1.5rem;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  font-size: 1.1rem;
+  color: var(--gray-600);
+}
+
+.category-card {
+  cursor: pointer;
+  border-top: 4px solid transparent;
+}
+
+.category-card:hover {
+  border-top-color: var(--primary-blue);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.cat-icon-wrapper {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: var(--transition-smooth);
+}
+
+.category-card:hover .cat-icon-wrapper {
+  transform: scale(1.1);
+}
+
+.cat-name {
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.cat-count {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+}

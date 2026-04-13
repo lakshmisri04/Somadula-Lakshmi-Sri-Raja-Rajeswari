@@ -1,0 +1,63 @@
+.tutor-listing-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.filter-sidebar {
+  position: sticky;
+  top: 100px; /* Below navbar */
+}
+
+.filter-group {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gray-100);
+}
+
+.filter-title {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filter-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  cursor: pointer;
+}
+
+.search-box {
+  flex: 1;
+  max-width: 500px;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding-left: 1rem;
+}
+
+.search-box .search-input {
+  border: none;
+  border-radius: 0;
+}
+
+.search-box .search-input:focus {
+  box-shadow: none;
+}
+
+.w-full {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .tutor-listing-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .filter-sidebar {
+    position: static;
+  }
+}
