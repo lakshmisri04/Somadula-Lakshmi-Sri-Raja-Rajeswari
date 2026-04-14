@@ -1,4 +1,5 @@
 import { Star, MapPin, Video, Book } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import './TutorCard.css';
 
 export default function TutorCard({ tutor }) {
@@ -42,7 +43,9 @@ export default function TutorCard({ tutor }) {
         <div className="tutor-price">
           <span className="price-val">${tutor.price}</span>/hr
         </div>
-        <button className="btn btn-primary btn-sm">Book</button>
+        <Link to={`/tutors/${tutor.id}`} className="btn btn-primary btn-sm" style={{ textDecoration: 'none', textAlign: 'center' }}>
+          View Profile
+        </Link>
       </div>
     </div>
   );
